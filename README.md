@@ -1,14 +1,27 @@
 # Nameless
 
-React / Express / tRPC / Drizzle starter, adapted from the Sandbox web-db-user template.
+Nameless is a focused image workspace for turning busy visuals into clean, reusable assets.
 
-- `pnpm dev`: development server; honors `PORT` (default 3000).
-- `pnpm build` / `pnpm start`: build and serve `dist/index.js` and `dist/public/`.
-- `pnpm db:migrate`: apply checked-in migrations. `pnpm db:push`: generate and apply new schema changes.
-- `pnpm check` / `pnpm test`: types and application tests.
+Upload an image, remove the background, refine the cut-out, try different backgrounds, and export a polished PNG. The experience is designed to stay simple and fast: the image remains the center of attention while the editing tools stay close at hand.
 
-Start with the Webdev skill's default-template guide. Platform login, storage, payments and service contracts live in its shared references; read the relevant capability before extending its helper.
+## What Nameless is for
 
-`server/_core/publicConfig.ts` exposes only named public runtime values. Private keys stay server-side. The platform serves managed `/manus-storage/` assets; the application does not register a second proxy.
+Nameless helps creators, product teams, marketers, and small businesses prepare images for storefronts, campaigns, presentations, social content, and everyday design work.
 
-Platform configuration is readable and editable through `webdev.config`. Default settings are initial values, not enforced constraints. The agent may modify the files, commands and configuration or follow the flexible guide for another stack.
+The platform is built around three simple steps:
+
+1. **Add** an image from your device or clipboard.
+2. **Refine** the result with a visual before-and-after workspace and manual brush controls.
+3. **Export** a clean composition with a transparent, colour, blurred, or replacement background.
+
+## Product direction
+
+Nameless is evolving toward a broader image-preparation platform with reusable editing presets, batch workflows, smart refinement, project history, and tools for teams that need consistent visual assets at scale.
+
+## Status
+
+Nameless is an active early-stage build. The current experience focuses on the core editing loop and the foundations for future platform capabilities.
+
+## Open source
+
+Nameless is built with open-source software and aims to preserve clear attribution and responsible license use throughout its development. See the repository history and project documentation for contribution context.
