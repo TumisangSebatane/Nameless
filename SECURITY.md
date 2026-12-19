@@ -8,7 +8,7 @@ Please do not publish suspected vulnerabilities, credentials, private data, or e
 
 ## Current security baseline
 
-The project uses a public-facing README that describes the product without listing internal service details. Environment files and local credentials are excluded from version control. Automated checks are configured for dependency advisories, accidental secrets, static analysis, type checking, tests, and production builds.
+The project uses a public-facing README that describes the product without listing internal service details. Environment files and local credentials are excluded from version control. Automated checks are configured for dependency advisories, accidental secrets, static analysis, type checking, tests, coverage, and production builds. The current production dependency audit is clean.
 
 Security-sensitive changes receive explicit review, especially changes involving identity, authorization, file handling, external URLs, persistence, deployment workflows, or third-party services.
 
@@ -32,4 +32,4 @@ Images and derived assets should be retained only for a documented product purpo
 
 A useful report includes the affected behavior, impact, reproduction steps that do not destroy data, and any relevant timestamps or repository references. Please allow reasonable time for triage and remediation before public disclosure.
 
-This document is a project security policy, not a guarantee that every planned control is already implemented. Controls are tracked in `SECURITY_CHECKLIST.md` and should be reviewed before any production launch. The current repository has a non-root container and health check, but action SHA pinning, SBOM/provenance evidence, complete runtime controls, dynamic testing, formal data lifecycle controls, and incident exercises remain release gates unless separately evidenced.
+This document is a project security policy, not a guarantee that every planned control is already implemented. Controls are tracked in `SECURITY_CHECKLIST.md` and should be reviewed before any production launch. The current repository has a non-root container, health check, pinned CI actions, security headers, bounded request bodies, and process-local rate limits. SBOM/provenance evidence, shared rate-limit storage for multi-instance production, dynamic testing, formal data lifecycle controls, and incident exercises remain release gates unless separately evidenced.

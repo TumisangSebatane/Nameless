@@ -5,11 +5,11 @@ Use this checklist before a production launch or a material change to identity, 
 ## Repository and supply chain
 
 - [ ] Secret scanning runs before merges and on the repository history; remediate findings instead of suppressing them casually.
-- [ ] Dependency installation uses the committed lockfile and a reviewed package manager version.
-- [ ] Dependency advisories are reviewed and high-severity issues are blocked or documented with an owner and deadline.
+- [x] Dependency installation uses the committed lockfile and a reviewed package manager version.
+- [x] Dependency advisories are reviewed and the production audit is currently clean.
 - [ ] Static analysis covers client and server code, unsafe sinks, input validation, and authorization boundaries.
 - [ ] New packages are verified to exist, are maintained, and have a license compatible with commercial use.
-- [ ] Third-party actions in CI are reviewed and pinned before production use.
+- [x] Third-party actions in CI are reviewed and pinned before production use.
 - [ ] Build provenance and an SBOM are generated or their platform-equivalent evidence is recorded.
 - [ ] The release image is built from the reviewed commit and lockfile, has no build-time secrets, runs as non-root, and is scanned for OS and application vulnerabilities.
 
@@ -17,7 +17,7 @@ Use this checklist before a production launch or a material change to identity, 
 
 - [ ] Staging and production have separate protected environments, credentials, databases, storage, domains, monitoring, and approval rules.
 - [ ] Main-branch protection requires review and passing security checks before a release can be promoted.
-- [ ] The service honors the platform `PORT`, exposes only the intended port, and has an unauthenticated health/readiness endpoint returning an expected 2xx–3xx response.
+- [x] The service honors the platform `PORT`, exposes only the intended port, and has an unauthenticated health/readiness endpoint returning an expected 2xx–3xx response.
 - [ ] Runtime secrets come from protected secret storage and are absent from images, client bundles, source, build logs, and ordinary application logs.
 - [ ] CPU, memory, request size, request time, concurrency, and log-volume limits are configured for the production workload.
 - [ ] A staging smoke test and non-production dynamic scan have named owners and retained evidence.
@@ -51,7 +51,7 @@ Use this checklist before a production launch or a material change to identity, 
 
 - [ ] Production secrets are supplied through protected secret storage and are never bundled into client assets.
 - [ ] Production configuration uses least privilege and separate development, test, and production credentials.
-- [ ] Security headers, secure cookies, CSRF protections where applicable, and safe error responses are reviewed.
+- [x] Security headers, request-size limits, secure cookies, CSRF protections where applicable, and safe error responses are reviewed in the server baseline.
 - [ ] Dynamic scanning is run against a non-production environment before launch and after major changes.
 - [ ] Incident roles, isolation steps, evidence preservation, communication, and notification decisions are documented and rehearsed.
 - [ ] The public terms, privacy notice, and limitation-of-liability language are reviewed for the jurisdictions served.
@@ -65,4 +65,4 @@ Use this checklist before a production launch or a material change to identity, 
 
 ## Current status
 
-The repository currently has the documentation and CI baseline for repository hygiene, dependency review, static checks, tests, builds, a non-root image, and a health check. Action SHA pinning, image/SBOM evidence, complete account-level authorization, production remote-fetch protections, formal retention, crypto-shredding, dynamic scanning, recovery exercises, and incident exercises remain launch gates for the later platform phases.
+The repository currently has the documentation and CI baseline for repository hygiene, dependency review, a clean production audit, pinned actions, static checks, tests, coverage, builds, a non-root image, a health check, security headers, bounded request bodies, and process-local rate limits. Image/SBOM evidence, shared rate-limit storage for multi-instance production, complete account-level authorization, production remote-fetch protections, formal retention, crypto-shredding, dynamic scanning, recovery exercises, and incident exercises remain launch gates for the later platform phases.
