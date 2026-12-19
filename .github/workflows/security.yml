@@ -77,7 +77,7 @@ jobs:
       - name: Type check
         run: pnpm check
       - name: Run tests
-        run: pnpm test
+        run: pnpm test:coverage
       - name: Build application
         run: pnpm build
 

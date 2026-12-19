@@ -10,6 +10,18 @@ Use this checklist before a production launch or a material change to identity, 
 - [ ] Static analysis covers client and server code, unsafe sinks, input validation, and authorization boundaries.
 - [ ] New packages are verified to exist, are maintained, and have a license compatible with commercial use.
 - [ ] Third-party actions in CI are reviewed and pinned before production use.
+- [ ] Build provenance and an SBOM are generated or their platform-equivalent evidence is recorded.
+- [ ] The release image is built from the reviewed commit and lockfile, has no build-time secrets, runs as non-root, and is scanned for OS and application vulnerabilities.
+
+## Environment and deployment controls
+
+- [ ] Staging and production have separate protected environments, credentials, databases, storage, domains, monitoring, and approval rules.
+- [ ] Main-branch protection requires review and passing security checks before a release can be promoted.
+- [ ] The service honors the platform `PORT`, exposes only the intended port, and has an unauthenticated health/readiness endpoint returning an expected 2xx–3xx response.
+- [ ] Runtime secrets come from protected secret storage and are absent from images, client bundles, source, build logs, and ordinary application logs.
+- [ ] CPU, memory, request size, request time, concurrency, and log-volume limits are configured for the production workload.
+- [ ] A staging smoke test and non-production dynamic scan have named owners and retained evidence.
+- [ ] Post-deploy checks cover health, version, logs, authentication, core writes/reads, exports, latency, and alert routing.
 
 ## Identity and authorization
 
@@ -44,6 +56,13 @@ Use this checklist before a production launch or a material change to identity, 
 - [ ] Incident roles, isolation steps, evidence preservation, communication, and notification decisions are documented and rehearsed.
 - [ ] The public terms, privacy notice, and limitation-of-liability language are reviewed for the jurisdictions served.
 
+## Data, migration, and recovery
+
+- [ ] Database migrations are reviewed, forward-compatible with overlapping versions, and run deliberately rather than as an unbounded startup side effect.
+- [ ] A backup or recovery point exists before destructive changes, and restore evidence is current for the production database and durable object storage.
+- [ ] Rollback or forward-repair steps are documented and tested against the actual deployment mechanism.
+- [ ] Ephemeral container storage is not the source of truth for user data, derived assets, jobs, or deletion state.
+
 ## Current status
 
-The repository currently has the documentation and CI baseline for repository hygiene, dependency review, static checks, tests, and builds. Account-level authorization, production remote-fetch protections, formal retention, crypto-shredding, dynamic scanning, and incident exercises remain launch gates for the later platform phases.
+The repository currently has the documentation and CI baseline for repository hygiene, dependency review, static checks, tests, builds, a non-root image, and a health check. Action SHA pinning, image/SBOM evidence, complete account-level authorization, production remote-fetch protections, formal retention, crypto-shredding, dynamic scanning, recovery exercises, and incident exercises remain launch gates for the later platform phases.
